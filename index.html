@@ -8,5 +8,36 @@ button{cursor:pointer;pointer-events:auto;min-width:44px;min-height:44px;backgro
 .big{font-size:1.35em;background:linear-gradient(#ffde59,#ff941e);border:3px solid #fff6bb;box-shadow:0 5px #b75e25;color:#573005;text-shadow:0 1px white;padding:.4em 1.55em}
 #lanes{position:absolute;display:flex;justify-content:center;gap:1vw;bottom:5%;width:100%}#lanes button{font-size:1.2em;padding:.42em .15em;width:min(15%,4em)}#turn{display:none}#coins{color:#fff085}#top{display:flex;gap:.32em;align-items:center}#top button{padding:.3em;min-width:2.4em}
 @media(orientation:portrait){#turn{display:grid;place-content:center;position:fixed;inset:0;background:linear-gradient(#49c3f7,#18519f);font-size:6vw}}
+
+[hidden]{display:none!important}
+#panel button,#choices>button{margin:0 .36em}
+h1{font-weight:1000;-webkit-text-stroke:.025em #773a15}
+#route{display:flex;gap:.3em;position:absolute;left:0;top:calc(100% - 2.2em);font-size:.78em;background:#152d5ac9;padding:.4em .8em;border-radius:2em;align-items:center}
+#route b{color:#d1e3fd}#route .now{color:#ffe752}#route .done{color:#89ffbc}
+#ui:is([data-play=home],[data-play=win],[data-play=S],[data-play=F]) #route{display:none}
+#meter{position:absolute;width:38%;height:.56em;top:0;left:31%;border-radius:1em;background:#143e78;border:2px solid white;overflow:hidden}
+#fill{background:#ffcd21;height:100%}
+#flash{position:absolute;top:33%;left:0;right:0;opacity:0;font-size:1.65em;color:#ffef76;-webkit-text-stroke:1px #75401b;text-shadow:0 .07em #7d430e,0 .13em .18em #2e2345}
+.pop{animation:pop 1s both}@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.65)}20%{opacity:1;transform:scale(1.14)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-35px)}}
+#extra{position:absolute;bottom:3%;right:1%}
+.jump,.copy{background:linear-gradient(#ffe961,#ff891d);color:#713812;border-color:#fff6b0;box-shadow:0 4px #a7471e}
+.jump{width:4em;height:4em;border-radius:50%;font-size:1.15em;padding:0}
+#ui[data-play=S] #extra{bottom:auto;top:24%}
+button:disabled{filter:saturate(.3);opacity:.68}
+#lanes button{white-space:nowrap}
+#lanes .big{width:auto;padding-inline:1.3em}
+#sheet{position:fixed;inset:0;background:#081c50ad;align-content:center}
+section{position:relative;background:linear-gradient(#255fab,#103261);border:3px solid #d2f6ff;border-radius:1.6em;padding:1.15em;width:min(86vw,35em);margin:auto;box-shadow:0 8px #0a235d}
+h2{margin:0 0 .65em;color:#fff8bb;font-size:1.45em}
+.close{position:absolute;right:.6em;top:.45em;padding:.25em .55em;font-size:1.22em}
+.world{display:grid;grid-template-columns:1.7fr repeat(5,1fr);align-items:center;gap:.4em;margin:.6em 0}
+.world button{border-radius:1em;padding:.2em 0}
+.world button small,.pet small{display:block;font-size:.64em}
+.w0 button{background:linear-gradient(#4ed995,#0b9665)}.w1 button{background:linear-gradient(#ff88c8,#df467d)}.w2 button{background:linear-gradient(#39deff,#2583da)}.w3 button{background:linear-gradient(#ab8aff,#7255bc)}
+button.selected{border-color:#ffdc3b;box-shadow:0 0 0 .13em #ffae25;color:#ffef84}
+.pet{font-size:1.65em;padding:.6em .54em;border-radius:.7em}
+.pet small{font-size:.5em}
+#level{position:absolute;top:.32em;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-height:490px){#sheet{font-size:clamp(12px,3.68dvh,17px)}section{padding:.6em}#msg{margin-top:.2em}.world{margin:.48em 0}#route{font-size:.75em}#ui[data-play=S] #extra{top:30%}#lanes{bottom:1%}#panel{bottom:1%}#panel button{padding:.28em .85em}.pet{padding:.4em}#level{top:.58em}}
 </style>
-<div id="ui"><header><div class="badge">⚔ <span id="num">3</span>　<span id="coins"></span></div><div class="badge" id="level"></div><div id="top"><button id="mute">♫</button><button id="pause">Ⅱ</button></div></header><div id="msg">骑士们正在集合…</div><div id="lanes"></div><div id="panel"></div></div><div id="turn">↻ 请横过来玩<br>迷你军团</div><script src="app.js"></script></html>
+<div id="ui"><header><div class="badge">⚔ <span id="num">3</span>　<span id="coins"></span></div><div class="badge" id="level"></div><div id="top"><button id="mute">♫</button><button id="pause">Ⅱ</button></div></header><div id="msg">骑士们正在集合…</div><div id="route"></div><div id="meter" hidden><div id="fill"></div></div><div id="flash"></div><div id="extra"></div><div id="lanes"></div><div id="panel"></div></div><div id="sheet" hidden></div><div id="turn">↻ 请横过来玩<br>迷你军团</div><script src="app.js?v=2"></script></html>
